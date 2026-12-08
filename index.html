@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phoebe &amp; Ben's Wedding</title>
-<meta name="claude:search" content="A one-page wedding website for Phoebe and Ben, opening under the hanging watercolour wildflowers of their invitation with their names in script, with script section titles and Marcellus capitals. Guests see the date, venue and a countdown, the order of the day, directions and the optional late bus, dress code and other things to know, and a button to RSVP.">
+<meta name="claude:search" content="A one-page wedding website for Phoebe and Ben, opening under the hanging watercolour wildflowers of their invitation with their names in script, with script section titles and Marcellus capitals. Guests see the date, venue and a countdown, the order of the day, directions and parking, the late bus, dress code and other things to know, and a button to RSVP.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Marcellus&display=swap" rel="stylesheet">
@@ -81,7 +81,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-offse
 .rsvp .by{font-size:20px;margin-bottom:26px}
 .foot{text-align:center}
 .foot h2{margin:0 0 10px;position:relative;z-index:1;padding:0 18px}
-.foot .mono{display:block;position:relative;z-index:1;width:auto;height:96px;margin:44px auto clamp(-90px,-6vw,-30px);object-fit:contain;-webkit-mask-image:none;mask-image:none}
+.foot .mono{display:block;position:relative;z-index:1;width:auto;height:clamp(96px,9vw,150px);margin:44px auto clamp(-90px,-6vw,-30px);object-fit:contain;-webkit-mask-image:none;mask-image:none}
 .foot>img:not(.mono){display:block;width:100%;height:auto;max-height:600px;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(transparent,#000 10%);mask-image:linear-gradient(transparent,#000 10%)}
 
 @media(max-width:600px){
@@ -90,6 +90,46 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-offse
   .sched time{font-size:19px}
   nav a{font-size:12px;letter-spacing:.12em}
 }
+
+.story{list-style:none;margin:0 auto;padding:26px 6px 36px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;text-align:center}
+.story::-webkit-scrollbar{display:none}
+.story li{flex:0 0 min(310px,80vw);scroll-snap-align:center;position:relative;padding:0 24px;display:flex}
+.story li::before{content:"";position:absolute;left:0;right:0;top:42%;height:1.5px;background:#a9b19f;z-index:0}
+.story li:first-child::before{left:50%}.story li:last-child::before{right:50%}
+.pol{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;background:#fff;padding:12px 12px 10px;border:1px solid var(--line);border-radius:3px;box-shadow:0 4px 16px rgba(0,0,0,.08);transform:rotate(-1.8deg)}
+.story li:nth-child(even) .pol{transform:rotate(1.6deg) translateY(8px)}
+.story li:nth-child(3n) .pol{transform:rotate(-.6deg)}
+.story figure{margin:0 0 10px}
+.story img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:3px;overflow:hidden;aspect-ratio:1/1}
+.quad img{height:100%}
+.story .txt{flex:1;display:flex;flex-direction:column}
+.story time{display:block;font:400 14px/1.3 var(--serif);letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin:0 0 2px}
+.story li:last-child time{color:var(--lav)}
+.story h3{flex:1;display:flex;align-items:center;justify-content:center;min-height:2.6em;margin:0;font:400 30px/1.15 var(--script);letter-spacing:0;text-transform:none;color:var(--ink)}
+.arrows{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font:400 20px/1 var(--serif);cursor:pointer;display:grid;place-items:center}
+.arrows button:hover{background:var(--ink);color:var(--paper)}
+.arrows button:disabled{opacity:.25;pointer-events:none}
+
+.ph span{}
+.ph{display:grid;place-items:center;width:100%;aspect-ratio:1/1;color:#fff;font:400 56px/1 var(--serif)}
+.ph span{color:rgba(42,42,42,.35)}
+.mem h3{margin:0}
+.mem .role{font:400 15px/1.3 var(--serif);letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin:6px 0 12px}
+.mem p{color:var(--soft);font-size:16px;margin:0}
+.mem .role{color:var(--rose)}
+
+.party{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 34px}
+.mem{flex:1 1 270px;max-width:320px}
+.mem .bio h3{font:400 40px/1.1 var(--script);letter-spacing:0;text-transform:none}
+.mem .role{margin-top:2px}
+.ph{position:relative;width:78%;margin:0 auto 20px;aspect-ratio:1/1}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+
+.ph{background:#fff;padding:10px 10px 34px;border:1px solid var(--line);border-radius:3px;box-shadow:0 4px 16px rgba(0,0,0,.08);transform:rotate(-2deg);box-sizing:border-box;aspect-ratio:auto}
+.mem:nth-child(even) .ph{transform:rotate(1.8deg)}
+.ph img{aspect-ratio:1/1;height:auto;border-radius:2px}
 </style>
 </head>
 <body>
@@ -98,6 +138,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-offse
   <a href="#day">The day</a>
   <a href="#getting-there">Getting there</a>
   <a href="#good-to-know">Good to know</a>
+  <a href="#story">Our story</a>
+  <a href="#party">Wedding party</a>
   <a href="#rsvp">RSVP</a>
 </div></nav>
 
@@ -122,7 +164,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-offse
       <li><time>3:30pm</time><div><h3>Guests arrive</h3></div></li>
       <li><time>4:00pm</time><div><h3>Ceremony</h3></div></li>
       <li><time>5:00pm</time><div><h3>Cocktail hour</h3></div></li>
-      <li><time>6:30pm</time><div><h3>Reception</h3></div></li>
+      <li><time>6:30pm</time><div><h3>Reception and seated dinner</h3></div></li>
       <li><time>11:30pm</time><div><h3>Celebrations end</h3></div></li>
       <li><time>11:45pm</time><div><h3>Bus to Crown Perth</h3></div></li>
       <li class="last"><time>12:00am</time><div><h3>All guests off the premises</h3></div></li>
@@ -137,8 +179,12 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-offse
     <p class="addr">1495 Nelson Rd, Darlington WA&nbsp;6070</p>
     <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Darlington+Estate+1495+Nelson+Rd+Darlington+WA+6070" target="_blank" rel="noopener">Open in Google Maps</a>
     <div class="bus">
+      <h3>Parking</h3>
+      <p>There's free parking at the estate, but spaces are limited, so we strongly recommend getting an Uber in.</p>
+    </div>
+    <div class="bus" style="margin-top:18px">
       <h3>Bus home</h3>
-      <p>If you've said yes to the bus, it leaves the estate at 11:45pm for Crown Perth. Everyone needs to be off the premises by midnight, so please don't miss it!</p>
+      <p>Ubers are very hard to get from the estate late at night, so we're providing a bus. It leaves at 11:45pm for Crown Perth. If you'd like a seat, please let us know on your RSVP. Everyone needs to be off the premises by midnight, so please don't miss it!</p>
     </div>
   </div>
 </section>
@@ -159,6 +205,51 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-offse
       <div class="tile">
         <svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4"/><path d="M9 28v-7a7 7 0 0 1 14 0v7"/></svg>
         <h3>Children</h3><p>Adults only please, unless your kids are named on your invite.</p></div>
+      <div class="tile">
+        <svg viewBox="0 0 32 32"><path d="M10 4v24M10 18h12v10M10 13h12"/></svg>
+        <h3>Accessibility</h3><p>The grounds are uneven with a steep hill, and there won't be seats for everyone. If you need one, please let us know in advance.</p></div>
+      <div class="tile">
+        <svg viewBox="0 0 32 32"><rect x="6" y="13" width="20" height="14" rx="1"/><rect x="5" y="8" width="22" height="5" rx="1"/><path d="M16 8v19M16 8c-2-4-7-4-6-1s6 1 6 1c2-4 7-4 6-1s-6 1-6 1"/></svg>
+        <h3>Gifts</h3><p>In lieu of a gift, there will be a wishing well for those able to contribute to our honeymoon.</p></div>
+      <div class="tile">
+        <svg viewBox="0 0 32 32"><path d="M5 15L16 6l11 9M8 13v14h16V13M13 27v-7h6v7"/></svg>
+        <h3>The venue</h3><p>Ceremony and cocktail hour will be outdoors (weather permitting), followed by an indoor seated reception and outdoor dancefloor.</p></div>
+      <div class="tile">
+        <svg viewBox="0 0 32 32"><path d="M7 27V8l6 5h6l6-5v19z"/><path d="M12 19.5h.5M19.5 19.5h.5M14.5 23l1.5 1 1.5-1"/></svg>
+        <h3>Fun fact</h3><p>We're getting married on Willow&nbsp;&amp;&nbsp;Ivy's 3rd birthday!</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="story">
+  <div class="in" style="max-width:1100px">
+    <h2>Our story</h2>
+    <ol class="story" id="storyList">
+      <li><div class="pol"><figure><img src="img/story/1-minecraft.webp" width="800" height="800" alt="" loading="lazy"></figure><div class="txt"><time>April 2016</time><h3>Met on Minecraft</h3></div></div></li>
+      <li><div class="pol"><figure><img src="img/story/2-dating.webp" width="800" height="800" alt="" loading="lazy"></figure><div class="txt"><time>July 2016</time><h3>Started dating</h3></div></div></li>
+      <li><div class="pol"><figure><img src="img/story/3-in-person.webp" width="800" height="800" alt="" loading="lazy"></figure><div class="txt"><time>August 2016</time><h3>Met in person</h3></div></div></li>
+      <li><div class="pol"><figure class="quad"><img src="img/story/4c-rocks.webp" width="500" height="500" alt="" loading="lazy"><img src="img/story/4b-plane.webp" width="500" height="500" alt="" loading="lazy"><img src="img/story/4a-airport.webp" width="500" height="500" alt="" loading="lazy"><img src="img/story/4d-us.webp" width="500" height="500" alt="" loading="lazy"></figure><div class="txt"><time>2016 – 2020</time><h3>Countless trips across the country</h3></div></div></li>
+      <li><div class="pol"><figure><img src="img/story/5-perth.webp" width="800" height="800" alt="" loading="lazy"></figure><div class="txt"><time>January 2020</time><h3>Phoebe moved to Perth</h3></div></div></li>
+      <li><div class="pol"><figure><img src="img/story/6-moved-in.webp" width="800" height="800" alt="" loading="lazy"></figure><div class="txt"><time>February 2022</time><h3>Moved in together</h3></div></div></li>
+      <li><div class="pol"><figure><img src="img/story/7-taylor.webp" width="800" height="800" alt="" loading="lazy"></figure><div class="txt"><time>February 2024</time><h3>Went to Taylor Swift together</h3></div></div></li>
+      <li><div class="pol"><figure><img src="img/story/7b-kittens.webp" width="800" height="800" alt="" loading="lazy"></figure><div class="txt"><time>December 2024</time><h3>Adopted our children</h3></div></div></li>
+      <li><div class="pol"><figure><img src="img/story/8-singapore.webp" width="800" height="800" alt="" loading="lazy"></figure><div class="txt"><time>October 2025</time><h3>Went to Singapore for the F1…</h3></div></div></li>
+      <li><div class="pol"><figure><img src="img/story/9-engaged.webp" width="800" height="800" alt="" loading="lazy"></figure><div class="txt"><time>October 2025</time><h3>…and got engaged</h3></div></div></li>
+    </ol>
+    <div class="arrows"><button type="button" id="storyPrev" aria-label="Previous">&#8249;</button><button type="button" id="storyNext" aria-label="Next">&#8250;</button></div>
+  </div>
+</section>
+
+<section class="band alt" id="party">
+  <div class="in" style="max-width:1100px">
+    <h2>The wedding party</h2>
+    <div class="party">
+      <article class="mem"><div class="ph"><img src="img/party/tam.webp" width="700" height="700" alt="Tam with Phoebe and Ben" loading="lazy"></div><div class="bio"><h3>Tam</h3><p class="role">Best little guy</p><p>If you know Ben or Phoebe, you most likely know (or know of) Tam. Ben met Tam through his psych masters in 2023 and Phoebe subsequently hijacked the friendship. The three of them have been inseparable since; even the 999 bus couldn't break their friendship.</p></div></article>
+      <article class="mem"><div class="ph"><img src="img/party/teish.webp" width="700" height="700" alt="Teish with Phoebe and Ben" loading="lazy"></div><div class="bio"><h3>Teish</h3><p class="role">Bridesmaid</p><p>Phoebe met Teish while living on residence at Federation Uni in 2018, after Teish started dating Phoebe's roommate Zain. Although their relationship didn't make it out of uni, Phoebe and Teish's friendship did, and it stays strong despite Teish refusing to leave Ballarat.</p></div></article>
+      <article class="mem"><div class="ph"><img src="img/party/claire.webp" width="700" height="700" alt="Claire with Phoebe and Ben" loading="lazy"></div><div class="bio"><h3>Claire</h3><p class="role">Bridesmaid</p><p>Phoebe met Claire working at Archie Brothers/Strike/Holey Moley in 2021 and they were instantly trauma bonded. They also both went to ECU and spent a lot of late nights studying together, on task 100% of the time. They graduated at the same time before Claire abandoned us for Canberra so she could protect our country.</p></div></article>
+      <article class="mem"><div class="ph"><img src="img/party/bec.webp" width="700" height="700" alt="Bec with Phoebe and Ben" loading="lazy"></div><div class="bio"><h3>Bec</h3><p class="role">Bridesmaid</p><p>Phoebe met Bec working at The Kids Research Institute in 2024 and soon realised they have the exact same brain. They share a love of Miffy and spending an absurd amount of money on blind boxes, and support each other's questionable financial decisions.</p></div></article>
+      <article class="mem"><div class="ph"><img src="img/party/brody.webp" width="700" height="700" alt="Brody with Phoebe and Ben" loading="lazy"></div><div class="bio"><h3>Brody</h3><p class="role">Groomsman</p><p>Ben met Brody playing competitive Minecraft in 2015 and the two became fast friends. Since then, they've gone on to host many meetups, both in person and in UHC, and have teamed up to host Australia's most successful Minecraft recorded rounds and survivors. Many late-night voice chats and Yu-Gi-Oh! games have allowed their friendship to last despite the heinous travel time between Perth and Newcastle.</p></div></article>
+      <article class="mem"><div class="ph"><img src="img/party/mat.webp" width="700" height="700" alt="Mat with Phoebe and Ben" loading="lazy"></div><div class="bio"><h3>Mat</h3><p class="role">Groomsman</p><p>Ben met Mat during his psych masters in 2023. The two became close friends after “supporting” each other through their final exam, then spending many hours afterwards on a voice call while Ben played “rat game”. Since then, Ben has introduced Mat to his one true love, D&amp;D, and their friendship has remained strong despite Ben's many attempts to murder his character.</p></div></article>
     </div>
   </div>
 </section>
@@ -172,8 +263,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-offse
 </section>
 
 <footer class="foot">
-  <h2>See you there</h2>
-  <img class="mono" src="img/bp.png" width="116" height="240" alt="Phoebe and Ben monogram">
+  <h2>We look forward to celebrating with you!</h2>
+  <img class="mono" src="img/bp.png" width="173" height="360" alt="Phoebe and Ben monogram">
   <img src="img/flowers-bottom.webp" width="1429" height="650" alt="">
 </footer>
 
@@ -190,6 +281,13 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-offse
   };
   tick(); setInterval(tick, 30000);
 }
+</script>
+<script>
+(function(){var l=document.getElementById('storyList'),p=document.getElementById('storyPrev'),n=document.getElementById('storyNext');
+function step(){return l.querySelector('li').offsetWidth}
+function upd(){p.disabled=l.scrollLeft<4;n.disabled=l.scrollLeft+l.clientWidth>=l.scrollWidth-4}
+p.onclick=function(){l.scrollBy({left:-step(),behavior:'smooth'})};n.onclick=function(){l.scrollBy({left:step(),behavior:'smooth'})};
+l.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
