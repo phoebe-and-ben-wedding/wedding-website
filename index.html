@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phoebe &amp; Ben's Wedding</title>
+<meta name="claude:search" content="A one-page wedding website for Phoebe and Ben, opening under the hanging watercolour wildflowers of their invitation with their names in script, with script section titles and Marcellus capitals. Guests see the date, venue and a countdown, the order of the day, directions and the optional late bus, dress code and other things to know, and a button to RSVP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender and light, like opening the invitation.
+   IDEA: the invitation itself, carried on into the rest of the stationery.
+   PICTURE: the invite's hanging wildflowers above the names; its growing ones close the page.
+   COLOUR and TYPE: pale sage paper, soft black ink, lavender and rose from the flowers; Le Jour Script for the names, Allura for section titles, Marcellus for everything else.
+   LAYOUT: one centred invitation card first, then calm centred sections on the same paper. */
+@font-face{font-family:"Le Jour Script";src:url(fonts/LeJourScript.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--names:"Le Jour Script","Pinyon Script",cursive;--serif:Marcellus,Georgia,serif;--script:Allura,"Snell Roundhand",cursive;
+  --paper:#f0f1ec;--card:#f7f8f4;--ink:#2a2a2a;--soft:#5b5d58;
+  --lav:#8a6fb8;--rose:#c95a85;--leaf:#7f9f7c;--blue:#5f8fc6;--line:#d9ddd2;--line2:#bfc6b6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 var(--serif);overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+.caps{font-family:var(--serif);letter-spacing:.18em;text-transform:uppercase}
+h2{font:400 clamp(48px,8vw,66px)/1.2 var(--script);margin:0 0 28px}
+h3{font-family:var(--serif);font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,88px) max(5vw,18px);text-align:center}
+.in{max-width:760px;margin:0 auto}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1100px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(14px,3vw,32px);padding:6px 16px}
+nav a{font:400 13px var(--serif);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:12px 2px;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+
+.invite{text-align:center;position:relative}
+.words{margin-top:clamp(-90px,-7vw,-10px);position:relative;padding:0 18px}
+.lead{font-size:clamp(14px,2.2vw,19px);margin:0}
+.invite>img{max-height:600px;object-fit:cover;object-position:center bottom;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.names{--s:clamp(52px,10.5vw,112px);font:400 var(--s)/1.2 var(--names);margin:clamp(48px,7vw,80px) 0 clamp(40px,6vw,70px)}
+.lock{display:inline-block;position:relative;text-align:left;width:6.2em}
+.names .p{display:block}
+.names .b{display:block;margin:.3em 0 0 2.85em}
+.names .and{position:absolute;left:calc(var(--s)*2.2);top:calc(var(--s)*1.45);font:400 max(12px,calc(var(--s)*.17))/1 var(--serif);letter-spacing:.2em}
+.cta{text-align:center;padding:8px 16px 60px}
+.div{width:min(420px,84vw);height:1px;border:0;background:linear-gradient(90deg,transparent,#a9b19f 30%,#a9b19f 70%,transparent);margin:0 auto clamp(30px,4vw,44px)}
+.date{font-size:clamp(19px,3.4vw,30px);margin:0 0 22px}
+.invite img{display:block;width:100%;height:auto}
+
+.count{display:flex;justify-content:center;gap:clamp(18px,5vw,40px);margin:0 0 18px}
+.count div{font:400 12px var(--serif);letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.count b{display:block;font:400 clamp(30px,5vw,40px)/1.1 var(--serif);letter-spacing:0;color:var(--lav)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font:400 14px var(--serif);letter-spacing:.18em;text-transform:uppercase}
+.btn:hover{background:var(--lav)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+
+.sched{list-style:none;padding:0;margin:0 auto;max-width:600px;text-align:left}
+.sched li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.sched li:first-child{border-top:1px solid var(--line)}
+.sched time{font:400 22px/1 var(--serif);color:var(--rose);white-space:nowrap;text-align:right}
+.sched h3{margin:0}
+.sched p{margin:4px 0 0;color:var(--soft);font-size:16px}
+.sched .last time{color:var(--lav)}
+
+.addr{font-size:22px;margin:0 0 20px}
+.bus{margin:34px auto 0;max-width:520px;border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--paper)}
+.bus p{margin:0;color:var(--soft)}
+
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;text-align:center}
+.grid .tile{flex:1 1 260px;max-width:310px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 22px}
+.tile svg{width:30px;height:30px;margin-bottom:10px;stroke:var(--leaf);fill:none;stroke-width:1.4}
+.tile p{color:var(--soft);margin:0;font-size:16px}
+
+.rsvp .by{font-size:20px;margin-bottom:26px}
+.foot{text-align:center}
+.foot h2{margin:0 0 10px;position:relative;z-index:1;padding:0 18px}
+.foot .mono{display:block;position:relative;z-index:1;width:auto;height:96px;margin:44px auto clamp(-90px,-6vw,-30px);object-fit:contain;-webkit-mask-image:none;mask-image:none}
+.foot>img:not(.mono){display:block;width:100%;height:auto;max-height:600px;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(transparent,#000 10%);mask-image:linear-gradient(transparent,#000 10%)}
+
+@media(max-width:600px){
+  body{font-size:16px}
+    .sched li{grid-template-columns:5.2em minmax(0,1fr);gap:14px}
+  .sched time{font-size:19px}
+  nav a{font-size:12px;letter-spacing:.12em}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a href="#day">The day</a>
+  <a href="#getting-there">Getting there</a>
+  <a href="#good-to-know">Good to know</a>
+  <a href="#rsvp">RSVP</a>
+</div></nav>
+
+<header class="invite">
+  <img src="img/flowers-top.webp" width="1429" height="630" alt="">
+  <div class="words">
+    <p class="lead caps">You're invited to the wedding of</p>
+    <h1 class="names"><span class="lock"><span class="p">Phoebe</span><span class="and caps">and</span><span class="b">Ben</span></span></h1>
+  </div>
+</header>
+<section class="cta">
+  <hr class="div">
+  <p class="date caps">Friday 8th October 2027</p>
+  <div class="count" id="count" aria-live="polite"></div>
+  <a class="btn" href="https://tally.so/r/Vp0Z2M" target="_blank" rel="noopener">RSVP</a>
+</section>
+
+<section class="band alt" id="day">
+  <div class="in">
+    <h2>The day</h2>
+    <ol class="sched">
+      <li><time>3:30pm</time><div><h3>Guests arrive</h3></div></li>
+      <li><time>4:00pm</time><div><h3>Ceremony</h3></div></li>
+      <li><time>5:00pm</time><div><h3>Cocktail hour</h3></div></li>
+      <li><time>6:30pm</time><div><h3>Reception</h3></div></li>
+      <li><time>11:30pm</time><div><h3>Celebrations end</h3></div></li>
+      <li><time>11:45pm</time><div><h3>Bus to Crown Perth</h3></div></li>
+      <li class="last"><time>12:00am</time><div><h3>All guests off the premises</h3></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="getting-there">
+  <div class="in">
+    <h2>Getting there</h2>
+    <p class="caps" style="font-size:15px;margin-bottom:6px">Darlington Estate</p>
+    <p class="addr">1495 Nelson Rd, Darlington WA&nbsp;6070</p>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Darlington+Estate+1495+Nelson+Rd+Darlington+WA+6070" target="_blank" rel="noopener">Open in Google Maps</a>
+    <div class="bus">
+      <h3>Bus home</h3>
+      <p>If you've said yes to the bus, it leaves the estate at 11:45pm for Crown Perth. Everyone needs to be off the premises by midnight, so please don't miss it!</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="good-to-know">
+  <div class="in" style="max-width:720px">
+    <h2>Good to know</h2>
+    <div class="grid">
+      <div class="tile">
+        <svg viewBox="0 0 32 32"><path d="M11 4l5 4 5-4 4 7-4 2v15H11V13l-4-2z"/></svg>
+        <h3>Dress code</h3><p>Cocktail, so get dressed up! Just so you know, our bridesmaids will be in light blue.</p></div>
+      <div class="tile">
+        <svg viewBox="0 0 32 32"><rect x="10" y="4" width="12" height="24" rx="2"/><path d="M4 4l24 24"/></svg>
+        <h3>Unplugged ceremony</h3><p>Phones away for the ceremony please. There'll be plenty of time for photos afterwards!</p></div>
+      <div class="tile">
+        <svg viewBox="0 0 32 32"><path d="M16 27s-10-6-10-13a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 7-10 13-10 13z"/></svg>
+        <h3>Plus ones</h3><p>If there's a plus one on your invite, bring them along! If not, we can't wait to see just you.</p></div>
+      <div class="tile">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="4"/><path d="M9 28v-7a7 7 0 0 1 14 0v7"/></svg>
+        <h3>Children</h3><p>Adults only please, unless your kids are named on your invite.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rsvp" id="rsvp">
+  <div class="in">
+    <h2>Kindly reply</h2>
+    <p class="by">Please RSVP by <b style="font-weight:400;color:var(--rose)">8th August 2027</b></p>
+    <a class="btn" href="https://tally.so/r/Vp0Z2M" target="_blank" rel="noopener">RSVP now</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <h2>See you there</h2>
+  <img class="mono" src="img/bp.png" width="116" height="240" alt="Phoebe and Ben monogram">
+  <img src="img/flowers-bottom.webp" width="1429" height="650" alt="">
+</footer>
+
+<script>
+{
+  // Ceremony start, Perth time (UTC+8)
+  const WEDDING = new Date('2027-10-08T16:00:00+08:00');
+  const cnt = document.getElementById('count');
+  const tick = () => {
+    const ms = WEDDING - new Date();
+    if (ms <= 0) { cnt.innerHTML = '<div><b>Just married</b></div>'; return; }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+    cnt.innerHTML = [[d, 'days'], [h, 'hours'], [m, 'minutes']].map(([n, l]) => `<div><b>${n}</b>${l}</div>`).join('');
+  };
+  tick(); setInterval(tick, 30000);
+}
+</script>
+</body>
+</html>
